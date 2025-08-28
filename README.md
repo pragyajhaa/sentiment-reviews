@@ -2,6 +2,8 @@
 
 A lightweight, CPU-friendly machine learning project to classify short customer reviews into positive, negative, or neutral using classic ML (no deep learning). Designed to be internship-report ready with clean structure, reproducibility, and clear visuals.
 
+![Project Dashboard](images/dashboard.png)
+
 ## Tech Stack
 - Python 3.10+
 - pandas, numpy

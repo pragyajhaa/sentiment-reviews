@@ -1,0 +1,71 @@
+/* Calm Tech (Blue & Gray) palette */
+:root{
+  --bg:#F8FAFC;              /* very light gray/blue */
+  --card:#ffffff;
+  --ink:#1F2937;             /* dark gray */
+  --muted:#6b7280;
+  --accent-soft:#E0E7FF;     /* soft indigo for accents */
+  --primary:#2563EB;         /* bright blue */
+  --primary-hover:#1E40AF;   /* deep blue */
+  --pos:#16a34a;             /* green */
+  --neg:#dc2626;             /* red */
+  --neu:#64748b;             /* slate */
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter", "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif;
+  line-height:1.5;
+}
+.container{max-width:880px;margin:28px auto;padding:0 18px}
+
+/* Header with subtle fade/slide-in */
+header{animation:fadeInUp .5s ease-out both}
+header h1{margin:0;font-size:32px;letter-spacing:.2px}
+header .subtitle{margin:6px 0 0;color:var(--muted)}
+
+/* Generic cards */
+.card{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.06);border:1px solid var(--accent-soft);animation:fadeInUp .5s .05s ease-out both}
+
+label{display:block;margin:10px 0 8px 2px;font-weight:600}
+textarea{
+  width:100%;padding:14px 16px;border:1px solid #e5e7eb;border-radius:14px;resize:vertical;min-height:110px;font-size:15px;background:#fff;transition:border-color .2s, box-shadow .2s;
+}
+textarea::placeholder{color:#9CA3AF}
+textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+
+.btn{
+  margin-top:12px;background:var(--primary);color:#fff;border:none;padding:11px 18px;border-radius:12px;cursor:pointer;font-weight:700;letter-spacing:.2px;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+  box-shadow:0 6px 18px rgba(37,99,235,.25);
+}
+.btn:hover{
+  background:linear-gradient(135deg, var(--primary), var(--primary-hover));
+  transform:translateY(-1px);
+  box-shadow:0 10px 24px rgba(30,64,175,.30);
+}
+.btn:active{transform:translateY(0)}
+
+/* Result section inside its own interactive card */
+.result{display:flex;gap:16px;align-items:center;margin-top:18px}
+.result-card{
+  background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--accent-soft);
+  box-shadow:0 8px 24px rgba(0,0,0,.06);transition:transform .15s ease, box-shadow .2s ease;
+}
+.result-card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.08)}
+
+.sticker{width:88px;height:88px;display:flex;align-items:center;justify-content:center;background:#eef2ff;border-radius:18px;border:1px solid var(--accent-soft)}
+.emoji{font-size:40px}
+.summary{flex:1}
+.pill{display:inline-block;padding:7px 12px;border-radius:999px;font-weight:700;margin-bottom:10px}
+.pill.positive{background:rgba(22,163,74,.10);border:1px solid var(--pos);color:var(--pos)}
+.pill.negative{background:rgba(220,38,38,.10);border:1px solid var(--neg);color:var(--neg)}
+.pill.neutral{background:rgba(100,116,139,.10);border:1px solid var(--neu);color:var(--neu)}
+.probs{list-style:none;padding:0;margin:0}
+.probs li{margin:2px 0}
+
+.footer{color:var(--muted);text-align:center;margin-top:28px}
+
+/* Animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}

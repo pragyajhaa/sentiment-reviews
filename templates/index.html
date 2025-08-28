@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentiment Reviews · Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="container">
+    <h1>Sentiment Reviews</h1>
+    <p class="subtitle">Classic ML · Fast · Lightweight</p>
+  </header>
+
+  <main class="container card">
+    <form method="post">
+      <label for="review_text">Enter a review</label>
+      <textarea id="review_text" name="review_text" rows="4" placeholder="e.g., Loved the build quality and fast delivery!" required>{{ text }}</textarea>
+      <button class="btn" type="submit">Analyze</button>
+    </form>
+
+    {% if result %}
+    <section class="result">
+      <div class="result-card">
+        {% set lab = result.label %}
+        <div style="display:flex;gap:16px;align-items:center;">
+          <div class="sticker">
+            {% if lab == 'positive' %}
+              <div class="emoji" title="positive">💚😊</div>
+            {% elif lab == 'negative' %}
+              <div class="emoji" title="negative">💔😠</div>
+            {% else %}
+              <div class="emoji" title="neutral">😐</div>
+            {% endif %}
+          </div>
+          <div class="summary">
+            <div class="pill {{ lab }}">{{ lab|capitalize }}</div>
+            {% if result.probs %}
+              <ul class="probs">
+                {% for k, v in result.probs.items() %}
+                  <li><strong>{{ k|capitalize }}</strong>: {{ '%.2f'|format(v*100) }}%</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer class="container footer">
+    <small>Powered by scikit-learn · TF‑IDF · NLTK</small>
+  </footer>
+</body>
+</html>

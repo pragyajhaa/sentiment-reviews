@@ -1,6 +1,6 @@
 # Sentiment Analysis on Customer Reviews
 
-A lightweight, CPU-friendly machine learning project to classify short customer reviews into positive, negative, or neutral using classic ML (no deep learning). Designed to be internship-report ready with clean structure, reproducibility, and clear visuals.
+A lightweight, CPU-friendly machine learning project to classify short customer reviews into positive, negative, or neutral using classic ML.
 
 ![Project Dashboard](images/dashboard.png)
 
